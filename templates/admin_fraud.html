@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analiză Fraudă</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-4 text-center">
+    <h3 class="mb-4">Sistem de Detectare a Tentativelor de Fraudă</h3>
+    
+    <div class="row">
+        <div class="col-md-6 mx-auto">
+            {% if issues %}
+                <div class="alert alert-danger shadow-lg p-5">
+                    <h2 class="mb-3">⚠️ ALERTĂ DE SECURITATE!</h2>
+                    <ul class="text-start">
+                    {% for issue in issues %}
+                        <li><strong>{{ issue }}</strong></li>
+                    {% endfor %}
+                    </ul>
+                    <p>Integritatea lanțului Blockchain a fost compromisă prin manipularea directă a bazei de date.</p>
+                </div>
+            {% else %}
+                <div class="alert alert-success shadow-lg p-5">
+                    <h2 class="mb-3">✅ Sistem Integru</h2>
+                    <p class="lead">Toate cele <strong>{{ total_blocks }}</strong> blocuri au fost verificate criptografic.</p>
+                    <p>Legăturile hash dintre blocuri sunt valide. Nu s-au detectat modificări neautorizate.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    <a href="/admin_dashboard" class="btn btn-link mt-4">Înapoi la Dashboard</a>
+</body>
+</html>

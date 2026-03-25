@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Buletin de Vot</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6 card shadow p-4 text-center">
+                <h3>Buletin de Vot Electronic</h3>
+                <form action="/vote" method="POST" class="mt-4">
+                    {% for c in candidates %}
+                    <div class="form-check border p-3 rounded mb-2 text-start bg-white">
+                        <input class="form-check-input ms-1" type="radio" name="candidate" value="{{ c.nume }} {{ c.prenume }}" id="c{{ c.id }}" required>
+                        <label class="form-check-label ms-4 fw-bold" for="c{{ c.id }}">
+                            {{ c.nume }} {{ c.prenume }}
+                        </label>
+                    </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-success btn-lg w-100 mt-4 shadow">Semnează Criptografic și Votează</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

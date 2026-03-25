@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gestiune Candidați</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-4">
+    <h3>Înregistrare Candidat Nou</h3>
+    <form action="/add_candidate" method="POST" class="row g-3 bg-white p-4 shadow-sm rounded mb-5">
+        <div class="col-md-3"><input type="text" name="nume" placeholder="Nume" class="form-control" required></div>
+        <div class="col-md-3"><input type="text" name="prenume" placeholder="Prenume" class="form-control" required></div>
+        <div class="col-md-3"><input type="text" name="cnp" placeholder="CNP" class="form-control" required></div>
+        <div class="col-md-3"><input type="date" name="data_nasterii" class="form-control" required></div>
+        <div class="col-md-12"><input type="text" name="adresa" placeholder="Adresa de domiciliu" class="form-control" required></div>
+        <div class="col-12"><button type="submit" class="btn btn-dark">Adaugă Candidat</button></div>
+    </form>
+
+    <h4>Lista Candidaților Înscriși</h4>
+    <table class="table table-striped shadow-sm">
+        <thead class="table-dark">
+            <tr><th>Nume Complet</th><th>CNP</th><th>Data Nașterii</th><th>Adresa</th><th>Acțiuni</th></tr>
+        </thead>
+        <tbody>
+            {% for c in candidates %}
+            <tr>
+                <td>{{ c.nume }} {{ c.prenume }}</td>
+                <td>{{ c.cnp }}</td>
+                <td>{{ c.data_nasterii }}</td>
+                <td>{{ c.adresa }}</td>
+                <td><a href="/delete_candidate/{{ c.id }}" class="btn btn-sm btn-danger">Șterge</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="/admin_dashboard" class="btn btn-link">Înapoi la Dashboard</a>
+</body>
+</html>

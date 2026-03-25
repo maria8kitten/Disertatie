@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Voting Blockchain</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; line-height: 1.6; }
+        .card { border: 1px solid #ccc; padding: 20px; border-radius: 8px; box-shadow: 2px 2px 10px #eee; }
+        button { background: #28a745; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4px; }
+        input, select { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Sistem de Vot Securizat</h2>
+        <form action="/vote" method="post">
+            <label>Nume Alegător (Simulare ID):</label>
+            <input type="text" name="voter_id" required placeholder="Ex: Maria123">
+            
+            <label>Alege Candidatul:</label>
+            <select name="candidate">
+                <option value="Candidatul A">Candidatul A</option>
+                <option value="Candidatul B">Candidatul B</option>
+                <option value="Candidatul C">Candidatul C</option>
+            </select>
+            
+            <button type="submit">Trimite Votul Criptat</button>
+        </form>
+    </div>
+</body>
+</html>
